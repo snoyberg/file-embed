@@ -1,5 +1,5 @@
 name:            file-embed
-version:         0.0.16.0
+version:         0.1.0.0
 license:         BSD2
 license-file:    LICENSE
 author:          Michael Snoyman <michael@snoyman.com>
@@ -19,13 +19,17 @@ extra-source-files: test/main.hs, test/sample/foo, test/sample/bar/baz,
 
 library
     default-language: Haskell2010
-    build-depends:   base               >= 4.9.1   && < 5
+    build-depends:   base               >= 4.19.0.0   && < 5
                    , bytestring         >= 0.9.1.4
                    , directory          >= 1.0.0.3
-                   , template-haskell
+                   , template-haskell   >= 2.17.0.0
                    , filepath
-    exposed-modules: Data.FileEmbed
-    ghc-options:     -Wall
+    exposed-modules:
+          Data.FileEmbed
+        , Data.FileEmbed.Injection
+        , Data.FileEmbed.RelativePath
+        , Data.FileEmbed.Typed
+    ghc-options:     -Wall -Wno-x-file-embed-internals
 
 test-suite test
     default-language: Haskell2010
