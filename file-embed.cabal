@@ -25,6 +25,7 @@ library
                    , template-haskell
                    , filepath
     exposed-modules: Data.FileEmbed
+                     Data.FileEmbed.Relative
     ghc-options:     -Wall
 
 test-suite test
